@@ -1,0 +1,33 @@
+{
+  "author": "Mohamed Nasser (Belnasr Group)",
+  "license": "MIT",
+  "description": "Custom bilingual inspection presets and n8n webhook payload schema for Mirage Lens local vision.",
+  "presets": [
+    {
+      "id": "smart-clinic-doc-ocr",
+      "name_en": "Clinic Prescription & Lab OCR",
+      "name_ar": "قراءة الروشتات والتحاليل الطبية",
+      "mode": "ocr",
+      "prompt": "Extract medication names, dosages, patient reference number, and date clearly without guessing illegible text."
+    },
+    {
+      "id": "retail-shelf-audit",
+      "name_en": "Retail Shelf Stock Check",
+      "name_ar": "فحص مخزون أرفف المتاجر",
+      "mode": "ask",
+      "prompt": "Count visible product units on the shelf and identify any empty gaps or misplaced items."
+    },
+    {
+      "id": "workspace-live-alert",
+      "name_en": "Live Workspace & Safety Monitor",
+      "name_ar": "مراقبة مباشرة وتنبيهات n8n",
+      "mode": "live",
+      "n8n_webhook_payload_example": {
+        "event": "mirage_lens_detection",
+        "preset_id": "workspace-live-alert",
+        "confidence": 0.92,
+        "summary": "Detected target object in live camera frame"
+      }
+    }
+  ]
+}
